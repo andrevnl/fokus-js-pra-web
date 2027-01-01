@@ -1,33 +1,59 @@
-const tabs = document.querySelectorAll('.timer-card__tab')
+import { resetTimer } from "./timer.js";
 
-const page = document.querySelector('.page')
+const tabs = document.querySelectorAll(".timer-card__tab");
 
-const modeImage = document.querySelector('.banner img')
+const page = document.querySelector(".page");
 
-let mode = 1
+const modeImage = document.querySelector(".banner img");
 
-tabs.forEach(tab => {
+const bannerTitleText = document.querySelector(".banner__title--text");
+const bannerTitleHighlight = document.querySelector(
+  ".banner__title--highlight",
+);
 
-    tab.addEventListener('click', (event) => {
-        console.log('elemento clicado', event.currentTarget)
+let mode = 1;
 
-        mode = event.currentTarget.dataset.mode
-        page.dataset.mode = mode
-        console.log('novo modo', mode)
+const context = {
+  1: {
+    title: "Otimize sua produtividade,",
+    highlight: "mergulhe no que importa",
+  },
+  2: {
+    title: "Que tal dar uma respirada?",
+    highlight: "Faça uma pausa curta!",
+  },
+  3: {
+    title: "Hora de voltar a superficie.",
+    highlight: "Faça uma pausa longa.",
+  },
+};
 
-        tabs.forEach(tab => {
-            tab.disable = false
-            tab.classList.remove('timer-card__tab--active')
-            tab.setAttribute('aria-selected', false)
-        })
+tabs.forEach((tab) => {
+  tab.addEventListener("click", (event) => {
+    console.log("elemento clicado", event.currentTarget);
 
-        const imageModeSrc = `/mode-${mode}.png`;
+    mode = event.currentTarget.dataset.mode;
+    page.dataset.mode = mode;
+    console.log("novo modo", mode);
 
-        modeImage.setAttribute('src', imageModeSrc)
+    tabs.forEach((tab) => {
+      tab.disable = false;
+      tab.classList.remove("timer-card__tab--active");
+      tab.setAttribute("aria-selected", false);
+    });
 
-        event.currentTarget.disable = true
-        event.currentTarget.classList.add('timer-card__tab--active')
-        event.currentTarget.setAttribute('aria-selected', true)
-    })
-    
-})
+    const imageModeSrc = `/mode-${mode}.png`;
+    const modeContext = context[mode];
+
+    bannerTitleText.textContent = modeContext.title;
+    bannerTitleHighlight.textContent = modeContext.highlight;
+
+    modeImage.setAttribute("src", imageModeSrc);
+
+    resetTimer(mode);
+
+    event.currentTarget.disable = true;
+    event.currentTarget.classList.add("timer-card__tab--active");
+    event.currentTarget.setAttribute("aria-selected", true);
+  });
+});
